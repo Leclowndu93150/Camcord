@@ -1,0 +1,119 @@
+{
+  "targets": {
+    "swap": {},
+    "bokeh_a": {},
+    "bokeh_b": {},
+    "bokeh_c": {},
+    "bokeh_d": {},
+    "bokeh_finish": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "minecraft:main" }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "BlitConfig": [
+          { "name": "ColorModulate", "type": "vec4", "value": [1.0, 1.0, 1.0, 1.0] }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "camcord:post/bokeh",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" },
+        { "sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "bokeh_a",
+      "uniforms": {
+        "BokehConfig": [
+          { "name": "BlurNormal", "type": "vec2", "value": [1.0, 0.0] },
+          { "name": "FirstPass", "type": "float", "value": 1.0 },
+          { "name": "NearPlane", "type": "float", "value": 1.0 },
+          { "name": "FarPlane", "type": "float", "value": 100.0 },
+          { "name": "BlurAmount", "type": "float", "value": 24.0 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "camcord:post/bokeh",
+      "inputs": [
+        { "sampler_name": "In", "target": "bokeh_a" },
+        { "sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "bokeh_b",
+      "uniforms": {
+        "BokehConfig": [
+          { "name": "BlurNormal", "type": "vec2", "value": [0.0, 1.0] },
+          { "name": "FirstPass", "type": "float", "value": 0.0 },
+          { "name": "NearPlane", "type": "float", "value": 1.0 },
+          { "name": "FarPlane", "type": "float", "value": 100.0 },
+          { "name": "BlurAmount", "type": "float", "value": 24.0 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "camcord:post/bokeh",
+      "inputs": [
+        { "sampler_name": "In", "target": "swap" },
+        { "sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "bokeh_c",
+      "uniforms": {
+        "BokehConfig": [
+          { "name": "BlurNormal", "type": "vec2", "value": [1.0, 1.0] },
+          { "name": "FirstPass", "type": "float", "value": 1.0 },
+          { "name": "NearPlane", "type": "float", "value": 1.0 },
+          { "name": "FarPlane", "type": "float", "value": 100.0 },
+          { "name": "BlurAmount", "type": "float", "value": 24.0 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "camcord:post/bokeh",
+      "inputs": [
+        { "sampler_name": "In", "target": "bokeh_c" },
+        { "sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": true }
+      ],
+      "output": "bokeh_d",
+      "uniforms": {
+        "BokehConfig": [
+          { "name": "BlurNormal", "type": "vec2", "value": [1.0, -1.0] },
+          { "name": "FirstPass", "type": "float", "value": 0.0 },
+          { "name": "NearPlane", "type": "float", "value": 1.0 },
+          { "name": "FarPlane", "type": "float", "value": 100.0 },
+          { "name": "BlurAmount", "type": "float", "value": 24.0 }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "camcord:post/bokeh_finish",
+      "inputs": [
+        { "sampler_name": "In", "target": "bokeh_b" },
+        { "sampler_name": "Bokeh", "target": "bokeh_d" }
+      ],
+      "output": "bokeh_finish"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        { "sampler_name": "In", "target": "bokeh_finish" }
+      ],
+      "uniforms": {
+        "BlitConfig": [
+          { "name": "ColorModulate", "type": "vec4", "value": [1.0, 1.0, 1.0, 1.0] }
+        ]
+      },
+      "output": "minecraft:main"
+    }
+  ]
+}

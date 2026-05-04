@@ -1,0 +1,15 @@
+{
+  "camcord.config.title": "Camcord Config",
+  "camcord.config.option.enabled": "Enabled",
+  "camcord.config.option.boarder": "VHS Border",
+  "camcord.config.option.fisheyeZoom": "Fisheye Zoom",
+  "camcord.config.option.fisheyeScale": "Fisheye Scale",
+  "camcord.config.option.fisheyePinch": "Fisheye Pinch",
+  "camcord.config.option.nearPlane": "Near Plane",
+  "camcord.config.option.farPlane": "Far Plane",
+  "camcord.config.option.blurAmount": "Blur Amount",
+  "camcord.config.enabled.true": "ON",
+  "camcord.config.enabled.false": "OFF",
+  "camcord.keybinding.category": "Camcord",
+  "camcord.keybinding.toggle": "Toggle Camcord Shader"
+}
