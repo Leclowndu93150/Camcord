@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [],
   "client": [
-    "GameRendererAccessor"
+    "GameRendererAccessor",
+    "PostChainAccessor",
+    "PostPassAccessor"
   ],
   "server": [],
   "injectors": {

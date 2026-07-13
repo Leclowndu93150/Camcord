@@ -1,5 +1,6 @@
 package com.leclowndu93150.camcord.client;
 
+import com.leclowndu93150.camcord.CamcordConfig;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
@@ -14,7 +15,9 @@ public class CamcordKeybindings {
     public static void init() {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (TOGGLE_SHADER.consumeClick()) {
-                CamcordShaders.enabled = !CamcordShaders.enabled;
+                CamcordConfig cfg = CamcordConfig.getInstance();
+                cfg.enabled = !cfg.enabled;
+                CamcordConfig.save();
             }
         });
     }

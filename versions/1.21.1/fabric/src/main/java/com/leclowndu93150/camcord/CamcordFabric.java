@@ -7,6 +7,7 @@ public class CamcordFabric implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        CamcordConfig.load();
         CamcordKeybindings.init();
     }
 }

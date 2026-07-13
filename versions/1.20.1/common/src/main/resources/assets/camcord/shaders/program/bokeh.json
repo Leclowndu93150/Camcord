@@ -82,6 +82,14 @@
 			"values": [
 				100.0
 			]
+		},
+		{
+			"name": "blurAmount",
+			"type": "float",
+			"count": 1,
+			"values": [
+				24.0
+			]
 		}
 	]
 }

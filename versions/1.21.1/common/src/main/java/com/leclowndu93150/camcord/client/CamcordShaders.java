@@ -33,11 +33,14 @@ public class CamcordShaders {
 
     public static boolean enabled = false;
     public static boolean boarder = true;
+    public static boolean fisheyeEnabled = true;
+    public static boolean bokehEnabled = true;
     public static float fisheyeZoom = 2.0f;
     public static float fisheyeScale = 0.4f;
     public static float fisheyePinch = 1.75f;
     public static float nearPlane = 1.0f;
     public static float farPlane = 100.0f;
+    public static float blurAmount = 24.0f;
 
     public static int renderCalls = 0;
     public static int loadCalls = 0;
@@ -138,8 +141,12 @@ public class CamcordShaders {
             RenderSystem.disableBlend();
             RenderSystem.disableDepthTest();
             RenderSystem.resetTextureMatrix();
-            shaderSet.shaderBokeh.process(partialTick);
-            shaderSet.shaderFisheye.process(partialTick);
+            if (bokehEnabled) {
+                shaderSet.shaderBokeh.process(partialTick);
+            }
+            if (fisheyeEnabled) {
+                shaderSet.shaderFisheye.process(partialTick);
+            }
             if (boarder) {
                 shaderSet.shaderVhs.process(partialTick);
             }
@@ -195,6 +202,7 @@ public class CamcordShaders {
         for (PostPass pass : bokehPasses) {
             pass.getEffect().safeGetUniform("nearPlane").set(nearPlane);
             pass.getEffect().safeGetUniform("farPlane").set(farPlane);
+            pass.getEffect().safeGetUniform("blurAmount").set(blurAmount);
         }
 
         List<PostPass> fisheyePasses = ((PostChainAccessor) shaderSet.shaderFisheye).getPasses();

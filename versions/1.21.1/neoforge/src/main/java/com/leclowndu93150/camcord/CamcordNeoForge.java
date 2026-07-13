@@ -1,5 +1,6 @@
 package com.leclowndu93150.camcord;
 
+import com.leclowndu93150.camcord.client.CamcordConfigScreenBridge;
 import com.leclowndu93150.camcord.client.CamcordKeybindings;
 import com.leclowndu93150.camcord.client.CamcordShadersBridge;
 import net.neoforged.api.distmarker.Dist;
@@ -14,6 +15,7 @@ public class CamcordNeoForge {
     public CamcordNeoForge(IEventBus modBus, ModContainer container) {
         CamcordConfig.register(modBus, container);
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            CamcordConfigScreenBridge.register(container);
             CamcordKeybindings.register(modBus);
             CamcordShadersBridge.register(modBus);
         }

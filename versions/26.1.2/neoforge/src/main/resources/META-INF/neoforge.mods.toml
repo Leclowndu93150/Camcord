@@ -22,5 +22,12 @@ versionRange = "[${minecraft_version},)"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.${mod_id}]]
+modId = "yet_another_config_lib_v3"
+type = "required"
+versionRange = "[3.9.5,)"
+ordering = "NONE"
+side = "CLIENT"
+
 [[mixins]]
 config = "${mod_id}.mixins.json"

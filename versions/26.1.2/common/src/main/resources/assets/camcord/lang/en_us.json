@@ -1,7 +1,12 @@
 {
   "camcord.config.title": "Camcord Config",
+  "camcord.config.category.general": "General",
+  "camcord.config.category.bokeh": "Bokeh",
+  "camcord.config.category.fisheye": "Fisheye",
   "camcord.config.option.enabled": "Enabled",
   "camcord.config.option.boarder": "VHS Border",
+  "camcord.config.option.bokehEnabled": "Bokeh Enabled",
+  "camcord.config.option.fisheyeEnabled": "Fisheye Enabled",
   "camcord.config.option.fisheyeZoom": "Fisheye Zoom",
   "camcord.config.option.fisheyeScale": "Fisheye Scale",
   "camcord.config.option.fisheyePinch": "Fisheye Pinch",

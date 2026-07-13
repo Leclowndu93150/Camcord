@@ -8,6 +8,7 @@ uniform vec2 blurNormal;
 uniform float firstPass;
 uniform float nearPlane;
 uniform float farPlane;
+uniform float blurAmount;
 
 in vec2 texCoord;
 
@@ -32,7 +33,7 @@ float random(vec2 uv) {
 
 void main() {
 	float depth = linearizedDepth(texCoord) / 2.0;
-	float blurDepth = depth * 24.0;
+	float blurDepth = depth * blurAmount;
 
 	vec2 uv1 = texCoord - 0.5 * blurDepth * (normalize(blurNormal) / OutSize);
 	vec2 uv2 = texCoord + 0.5 * blurDepth * (normalize(blurNormal) / OutSize);

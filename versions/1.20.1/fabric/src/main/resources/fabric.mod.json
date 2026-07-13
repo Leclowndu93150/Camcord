@@ -8,6 +8,9 @@
   "entrypoints": {
     "client": [
       "com.leclowndu93150.camcord.CamcordFabric"
+    ],
+    "modmenu": [
+      "com.leclowndu93150.camcord.client.CamcordModMenu"
     ]
   },
   "mixins": [
@@ -16,6 +19,7 @@
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "minecraft": "${minecraft_version}",
-    "java": ">=${java_version}"
+    "java": ">=${java_version}",
+    "yet_another_config_lib_v3": ">=3.6.6"
   }
 }
